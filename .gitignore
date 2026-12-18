@@ -5,6 +5,7 @@ __pycache__
 # Misc
 issues
 .DS_Store
+.claude/settings.local.json
 
 # Home Assistant configuration
 config/*
