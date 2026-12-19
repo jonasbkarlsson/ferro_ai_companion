@@ -26,17 +26,26 @@ from custom_components.ferro_ai_companion.helpers.solar_ev_charging import (
     SolarEVCharging,
 )
 
-# pylint: disable=invalid-name
-pytest_plugins = "pytest_homeassistant_custom_component"
+# The following declarations are only required when running tests with
+# pytest-homeassistant-custom-component. It is not needed when running tests
+# with pytest-homeassistant.
+# pylint: disable=unused-import
+try:
+    from pytest_homeassistant_custom_component.common import MockConfigEntry  # type: ignore
 
+    # pylint: disable=invalid-name
+    pytest_plugins = "pytest_homeassistant_custom_component"
 
-# This fixture enables loading custom integrations in all tests.
-# Remove to enable selective use of this fixture
-# pylint: disable=unused-argument
-@pytest.fixture(autouse=True)
-def auto_enable_custom_integrations(enable_custom_integrations):
-    """Enables loading of custom integration"""
-    yield
+    # This fixture enables loading custom integrations in all tests.
+    # Remove to enable selective use of this fixture
+    # pylint: disable=unused-argument
+    @pytest.fixture(autouse=True)
+    def auto_enable_custom_integrations(enable_custom_integrations):
+        """Enables loading of custom integration"""
+        yield
+
+except ImportError:
+    pass
 
 
 # This fixture is used to prevent HomeAssistant from attempting to create and dismiss persistent
