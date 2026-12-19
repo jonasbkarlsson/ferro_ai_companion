@@ -76,4 +76,4 @@ Put machine-specific Claude Code configuration in `.claude/settings.local.json` 
 }
 ```
 
-Adjust `ANTHROPIC_BASE_URL`, model names, and `apiKeyHelper` to match your Claude Code provider. If you use the Anthropic API directly, remove `ANTHROPIC_BASE_URL` and configure authentication as usual (for example via `ANTHROPIC_API_KEY`).
+Adjust `ANTHROPIC_BASE_URL`, model names, and `apiKeyHelper` to match your LLM provider. If you use the Anthropic API directly, remove `ANTHROPIC_BASE_URL` and configure authentication as usual (for example via `ANTHROPIC_API_KEY`).
