@@ -68,7 +68,6 @@ from .sensor import (
     FerroAICompanionSensorSolarEVCharging,
 )
 
-
 _LOGGER = logging.getLogger(__name__)
 
 STORAGE_KEY = "ferro_ai_companion.coordinator"

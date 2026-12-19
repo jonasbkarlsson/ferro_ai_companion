@@ -35,7 +35,9 @@ async def test_coordinator_avoid_selling(
         charge_threshold_w=500,
     )
 
-    config_entry = MockConfigEntry(domain=DOMAIN, data=MOCK_CONFIG_USER_TEMP1, entry_id="test")
+    config_entry = MockConfigEntry(
+        domain=DOMAIN, data=MOCK_CONFIG_USER_TEMP1, entry_id="test"
+    )
     config_entry.mock_state(hass=hass, state=ConfigEntryState.LOADED)
     config_entry.add_to_hass(hass)
     assert await async_setup_entry(hass, config_entry)
@@ -120,8 +122,12 @@ async def test_coordinator_avoid_selling(
     coordinator.select_companion_mode = MODE_AUTO
     coordinator.operation_settings.discharge_threshold_w = -100000
     coordinator.operation_settings.charge_threshold_w = -100000
-    coordinator.operation_settings.original_discharge_threshold_w = coordinator.operation_settings.discharge_threshold_w
-    coordinator.operation_settings.original_charge_threshold_w = coordinator.operation_settings.charge_threshold_w
+    coordinator.operation_settings.original_discharge_threshold_w = (
+        coordinator.operation_settings.discharge_threshold_w
+    )
+    coordinator.operation_settings.original_charge_threshold_w = (
+        coordinator.operation_settings.charge_threshold_w
+    )
     mock_operation_settings_fetch_all_data(
         discharge_threshold_w=coordinator.operation_settings.discharge_threshold_w,
         charge_threshold_w=coordinator.operation_settings.charge_threshold_w,
@@ -131,7 +137,9 @@ async def test_coordinator_avoid_selling(
     assert mode == MODE_SELL
     # Threshold should be changed
     await coordinator.switch_avoid_selling_update(True)
-    assert coordinator.operation_settings.discharge_threshold_w == 1000 + OVERRIDE_OFFSET
+    assert (
+        coordinator.operation_settings.discharge_threshold_w == 1000 + OVERRIDE_OFFSET
+    )
     assert coordinator.operation_settings.charge_threshold_w == 0 + OVERRIDE_OFFSET
     mode = await coordinator.operation_settings.get_mode()
     assert mode == MODE_PEAK_CHARGE
@@ -144,8 +152,12 @@ async def test_coordinator_avoid_selling(
     coordinator.select_companion_mode = MODE_AUTO
     coordinator.operation_settings.discharge_threshold_w = 1000
     coordinator.operation_settings.charge_threshold_w = -100000
-    coordinator.operation_settings.original_discharge_threshold_w = coordinator.operation_settings.discharge_threshold_w
-    coordinator.operation_settings.original_charge_threshold_w = coordinator.operation_settings.charge_threshold_w
+    coordinator.operation_settings.original_discharge_threshold_w = (
+        coordinator.operation_settings.discharge_threshold_w
+    )
+    coordinator.operation_settings.original_charge_threshold_w = (
+        coordinator.operation_settings.charge_threshold_w
+    )
     mock_operation_settings_fetch_all_data(
         discharge_threshold_w=coordinator.operation_settings.discharge_threshold_w,
         charge_threshold_w=coordinator.operation_settings.charge_threshold_w,
@@ -155,7 +167,9 @@ async def test_coordinator_avoid_selling(
     assert mode == MODE_PEAK_SELL
     # Threshold should be changed
     await coordinator.switch_avoid_selling_update(True)
-    assert coordinator.operation_settings.discharge_threshold_w == 1000 + OVERRIDE_OFFSET
+    assert (
+        coordinator.operation_settings.discharge_threshold_w == 1000 + OVERRIDE_OFFSET
+    )
     assert coordinator.operation_settings.charge_threshold_w == 0 + OVERRIDE_OFFSET
     mode = await coordinator.operation_settings.get_mode()
     assert mode == MODE_PEAK_CHARGE
@@ -168,8 +182,12 @@ async def test_coordinator_avoid_selling(
     coordinator.select_companion_mode = MODE_AUTO
     coordinator.operation_settings.discharge_threshold_w = 0
     coordinator.operation_settings.charge_threshold_w = 0
-    coordinator.operation_settings.original_discharge_threshold_w = coordinator.operation_settings.discharge_threshold_w
-    coordinator.operation_settings.original_charge_threshold_w = coordinator.operation_settings.charge_threshold_w
+    coordinator.operation_settings.original_discharge_threshold_w = (
+        coordinator.operation_settings.discharge_threshold_w
+    )
+    coordinator.operation_settings.original_charge_threshold_w = (
+        coordinator.operation_settings.charge_threshold_w
+    )
     mock_operation_settings_fetch_all_data(
         discharge_threshold_w=coordinator.operation_settings.discharge_threshold_w,
         charge_threshold_w=coordinator.operation_settings.charge_threshold_w,

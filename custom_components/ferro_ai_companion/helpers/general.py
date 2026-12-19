@@ -54,7 +54,7 @@ def is_nighttime():
 
     # Define the start and end times
     start_time = time(22, 0)  # 22:00
-    end_time = time(6, 0)     # 06:00
+    end_time = time(6, 0)  # 06:00
 
     # Check if current time is between start_time and end_time
     if start_time <= end_time:

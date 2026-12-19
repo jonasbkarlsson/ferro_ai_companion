@@ -26,7 +26,6 @@ from custom_components.ferro_ai_companion.helpers.solar_ev_charging import (
     SolarEVCharging,
 )
 
-
 # pylint: disable=invalid-name
 pytest_plugins = "pytest_homeassistant_custom_component"
 
