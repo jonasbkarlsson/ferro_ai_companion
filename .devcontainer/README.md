@@ -2,7 +2,9 @@
 
 The easiest way to get started with custom integration development is to use Visual Studio Code with devcontainers. This approach will create a preconfigured development environment with all the tools you need.
 
-In the container you will have a dedicated Home Assistant core instance running with your custom component code. You can configure this instance by updating the `./devcontainer/configuration.yaml` file.
+The container uses Python 3.14. On creation, `scripts/setup` installs the dev, test, and style requirements (`requirements_dev.txt`, `requirements_test.txt`, `requirements_style.txt`) plus the system packages needed by Home Assistant.
+
+In the container you can run a dedicated Home Assistant core instance with your custom component code. You can configure this instance by updating the `./config/configuration.yaml` file (the `config/` directory is created by `scripts/develop` if absent).
 
 **Prerequisites**
 
@@ -11,7 +13,7 @@ In the container you will have a dedicated Home Assistant core instance running 
   -  For Linux, macOS, or Windows 10 Pro/Enterprise/Education use the [current release version of Docker](https://docs.docker.com/install/)
   -   Windows 10 Home requires [WSL 2](https://docs.microsoft.com/windows/wsl/wsl2-install) and the current Edge version of Docker Desktop (see instructions [here](https://docs.docker.com/docker-for-windows/wsl-tech-preview/)). This can also be used for Windows Pro/Enterprise/Education.
 - [Visual Studio code](https://code.visualstudio.com/)
-- [Remote - Containers (VSC Extension)][extension-link]
+- [Dev Containers (VS Code Extension)][extension-link]
 
 [More info about requirements and devcontainer in general](https://code.visualstudio.com/docs/remote/containers#_getting-started)
 
@@ -37,21 +39,41 @@ The available tasks are:
 
 Task | Description
 -- | --
-Run Home Assistant on port 8123 | Launch Home Assistant with your custom component code and the configuration defined in `.devcontainer/configuration.yaml`.
+Run Home Assistant on port 8123 | Launch Home Assistant via `scripts/develop` with your custom component code and the configuration defined in `config/configuration.yaml`.
+
+### Tests and formatting
+
+Run the test suite with `python3 -m pytest tests` and format the code with `black .`.
 
 ### Step by Step debugging
 
 With the development container,
 you can test your custom component in Home Assistant with step by step debugging.
 
-You need to modify the `configuration.yaml` file in `.devcontainer` folder
-by uncommenting the line:
+Use the existing `Debug Home Assistant` launch configuration to start Home Assistant with the debugger attached, using the `config/` directory. The `Debug Tests` launch configuration debugs the currently open test file.
 
-```yaml
-# debugpy:
+For more information, look at the [Home Assistant debugging documentation](https://www.home-assistant.io/docs/development/debugging/) and [the Remote Python Debugger integration documentation](https://www.home-assistant.io/integrations/debugpy/).
+
+### Claude Code extension
+
+The devcontainer installs the Claude Code VS Code extension (`anthropic.claude-code`) and forwards the `OPPER_API_KEY` environment variable from your host machine (`remoteEnv` in `.devcontainer/devcontainer.json`). Set `OPPER_API_KEY` on the host before starting the container.
+
+Put machine-specific Claude Code configuration in `.claude/settings.local.json` (this file is gitignored). Example configuration:
+
+```json
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://api.opper.ai/v3/compat",
+    "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY": "1",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-5-5",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "deepseek-v4.1-flash-1214"
+  },
+  "apiKeyHelper": "sh -c 'printf %s $OPPER_API_KEY'",
+  "model": "deepseek-v4.1-flash-1214",
+  "effortLevel": "medium"
+}
 ```
 
-Then launch the task `Run Home Assistant on port 8123`, and launch the debugger
-with the existing debugging configuration `Python: Attach Local`.
-
-For more information, look at [the Remote Python Debugger integration documentation](https://www.home-assistant.io/integrations/debugpy/).
+Adjust `ANTHROPIC_BASE_URL`, model names, and `apiKeyHelper` to match your Claude Code provider. If you use the Anthropic API directly, remove `ANTHROPIC_BASE_URL` and configure authentication as usual (for example via `ANTHROPIC_API_KEY`).
