@@ -3,8 +3,14 @@
 // Depending on setup, "remoteUser": "vscode", might be preferred to add.
 {
 	"name": "Ferro AI Companion",
-	"image": "mcr.microsoft.com/devcontainers/python:3.13",
+	"image": "mcr.microsoft.com/devcontainers/python:3.14",
+	"remoteEnv": {
+		"OPPER_API_KEY": "${localEnv:OPPER_API_KEY}"
+	},
 	"postCreateCommand": "scripts/setup",
+	"features": {
+		"ghcr.io/devcontainers/features/github-cli:1": {}
+	},
 	"forwardPorts": [
 		8123
 	],
@@ -18,14 +24,16 @@
 				"ms-python.vscode-pylance",
 				"donjayamanne.githistory",
 				"ms-python.pylint",
-				"ms-python.black-formatter"
+				"ms-python.black-formatter",
+				"anthropic.claude-code"
 			],
 			"settings": {
 				"files.eol": "\n",
 				"editor.tabSize": 4,
-				"python.pythonPath": "/usr/local/bin/python",
-				"python.analysis.autoSearchPaths": true,
+				"python.defaultInterpreterPath": "/usr/local/bin/python",
+				"python.analysis.autoSearchPaths": false,
 				"editor.defaultFormatter": "ms-python.black-formatter",
+				"black-formatter.importStrategy": "fromEnvironment",
 				"editor.formatOnPaste": false,
 				"editor.formatOnSave": true,
 				"editor.formatOnType": true,

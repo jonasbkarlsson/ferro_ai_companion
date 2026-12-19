@@ -2,7 +2,12 @@
 
 from unittest.mock import patch
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+# From HA 2026.11, pytest_homeassistant_custom_component is deprecated and replaced with pytest_homeassistant.
+try:
+    from pytest_homeassistant.common import MockConfigEntry  # type: ignore
+except ImportError:
+    from pytest_homeassistant_custom_component.common import MockConfigEntry  # type: ignore
 
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import MAJOR_VERSION, MINOR_VERSION

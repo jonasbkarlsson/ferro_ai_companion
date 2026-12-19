@@ -12,7 +12,7 @@ jobs:
     runs-on: "ubuntu-latest"
     name: Validate
     steps:
-      - uses: "actions/checkout@v5"
+      - uses: "actions/checkout@v7"
 
       - name: HACS validation
         uses: "hacs/action@main"
@@ -27,27 +27,29 @@ jobs:
     runs-on: "ubuntu-latest"
     name: Check style formatting
     steps:
-      - uses: "actions/checkout@v5"
-      - uses: "actions/setup-python@v6"
+      - uses: "actions/checkout@v7"
+      - uses: "actions/setup-python@v7"
         with:
           python-version: "3.x"
-      - run: python3 -m pip install black
-      - run: black .
+      - run: python3 -m pip install --requirement requirements_style.txt
+      - run: black --check --diff .
 
   tests:
     runs-on: "ubuntu-latest"
     strategy:
       matrix:
-        python-version: ["3.13"]
+        python-version: ["3.13", "3.14"]
         include:
           - python-version: "3.13"
             requirements: "requirements_test313.txt"
+          - python-version: "3.14"
+            requirements: "requirements_test314.txt"
     name: Run tests
     steps:
       - name: Check out code from GitHub
-        uses: "actions/checkout@v5"
+        uses: "actions/checkout@v7"
       - name: Setup Python
-        uses: "actions/setup-python@v6"
+        uses: "actions/setup-python@v7"
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install requirements
@@ -67,8 +69,8 @@ jobs:
             -p no:sugar \
             tests
       - name: "Upload coverage to Codecov"
-        if: ${{ matrix.python-version == '3.13' }}
-        uses: codecov/codecov-action@v5
+        if: ${{ matrix.python-version == '3.14' }}
+        uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           fail_ci_if_error: true
